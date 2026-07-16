@@ -1,0 +1,105 @@
+{
+  "info": {
+    "name": "ShopOwner API",
+    "_postman_id": "b6e2f9d0-1a2b-4c3d-9e4f-5a6b7c8d9e0f",
+    "description": "Postman collection to test the ShopOwner Spring Boot REST APIs.\nBase URL: http://localhost:8080/shopowner",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/shopowner",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Add Shopowner",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"address\": \"123 Main Street, Springfield\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/add",
+          "host": ["{{baseUrl}}"],
+          "path": ["add"]
+        },
+        "description": "Creates a new shop owner record."
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Shopowners",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/all",
+          "host": ["{{baseUrl}}"],
+          "path": ["all"]
+        },
+        "description": "Returns the list of all shop owners."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Shopowner By Id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["1"]
+        },
+        "description": "Returns a single shop owner by id. Replace '1' with a valid id."
+      },
+      "response": []
+    },
+    {
+      "name": "Update Shopowner",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"name\": \"John Doe Updated\",\n  \"address\": \"789 New Street, Springfield\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/update",
+          "host": ["{{baseUrl}}"],
+          "path": ["update"]
+        },
+        "description": "Updates an existing shop owner. 'id' must match an existing record."
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Shopowner",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/delete/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["delete", "1"]
+        },
+        "description": "Deletes a shop owner by id. Replace '1' with a valid id."
+      },
+      "response": []
+    }
+  ]
+}
